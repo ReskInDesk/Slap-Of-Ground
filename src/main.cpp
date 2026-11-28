@@ -1,6 +1,8 @@
 #include "raylib.h"
 #include "core/camera.hpp"
+#include "core/game.hpp"
 #include "controls/controls.hpp"
+#include "menu/menu.hpp"
 
 int main()
 {
@@ -13,7 +15,9 @@ int main()
     Model player = LoadModel("assets/player.glb");
     Model map = LoadModel("assets/arena-map.glb");
 
+    Game game;
     Controls controls;
+    Menu menu;
 
     Vector3 playerPosition = {0, 1, 0};
     const float groundY = 1.0f;
@@ -37,50 +41,72 @@ int main()
 
         AdaptCamera(camera);
 
-        controls.Update();
-
-        // Movement
-        Vector2 movement = controls.GetMovement();
-
-        playerPosition.x += movement.x * moveSpeed * dt;
-        playerPosition.z += movement.y * moveSpeed * dt;
-
-        // Jump
-        if (controls.IsJumpPressed())
+        game.Update();
+        if (game.GetState() == GameState::MENU)
         {
-            if (isGrounded)
+            if (menu.Update())
             {
-                velocityY = jumpForce;
-                isGrounded = false;
+                game.SetState(GameState::LOBBY);
             }
-        }
-
-        velocityY -= gravity * dt;
-        playerPosition.y += velocityY * dt;
-
-        if (playerPosition.y <= groundY)
-        {
-            playerPosition.y = groundY;
-            velocityY = 0;
-            isGrounded = true;
-        }
-
-        // Attack test
-        if (controls.IsAttackPressed())
-        {
-            TraceLog(LOG_INFO, "ATTACK PRESSED!");
         }
 
         BeginDrawing();
 
         ClearBackground(SKYBLUE);
+      
+        if (game.GetState() == GameState::MENU)
+        {
+            menu.Draw();
+        }
+        else
+        {
+            game.Draw();
+        }
 
-        BeginMode3D(camera);
+        if (game.GetState() == GameState::GAME)
+        {
+            controls.Update();
 
-        DrawModel(player, playerPosition, 1.0f, WHITE);
-        DrawModelEx(map, {0, 0, 0}, {0, 1, 0}, 45, {1, 1, 1}, WHITE);
+            // Movement
+            Vector2 movement = controls.GetMovement();
 
-        EndMode3D();
+            playerPosition.x += movement.x * moveSpeed * dt;
+            playerPosition.z += movement.y * moveSpeed * dt;
+
+            // Jump
+            if (controls.IsJumpPressed())
+            {
+                if (isGrounded)
+                {
+                    velocityY = jumpForce;
+                    isGrounded = false;
+                }
+            }
+
+            // Gravity
+            velocityY -= gravity * dt;
+            playerPosition.y += velocityY * dt;
+
+            if (playerPosition.y <= groundY)
+            {
+                playerPosition.y = groundY;
+                velocityY = 0;
+                isGrounded = true;
+            }
+
+            // Attack test
+            if (controls.IsAttackPressed())
+            {
+                TraceLog(LOG_INFO, "ATTACK PRESSED!");
+            }
+
+            BeginMode3D(camera);
+
+            DrawModel(player, playerPosition, 1.0f, WHITE);
+            DrawModelEx(map, {0, 0, 0}, {0, 1, 0}, 45, {1, 1, 1}, WHITE);
+
+            EndMode3D();
+        }
 
         EndDrawing();
     }
