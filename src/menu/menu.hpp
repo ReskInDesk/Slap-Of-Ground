@@ -10,6 +10,9 @@ public:
     void Draw() const;
   
 private:
-    Texture2D playButtonTexture;
-    Rectangle playButton = {300, 400, 200, 60};
+    Texture2D playButtonTexture;    
+    Texture2D logoTexture;
+    Rectangle logo;
+    Rectangle playButton;
+    float underlineProgress = 0.0f;
 };

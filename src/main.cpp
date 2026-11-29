@@ -7,7 +7,11 @@
 int main()
 {
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
-    InitWindow(0, 0, "");
+  
+    int screenWidth = GetMonitorWidth(GetCurrentMonitor());
+    int screenHeight = GetMonitorHeight(GetCurrentMonitor());
+  
+    InitWindow(screenWidth, screenHeight, "");
 
     SetWindowPosition(0, 0);
     SetTargetFPS(60);
@@ -43,16 +47,35 @@ int main()
 
         game.Update();
         if (game.GetState() == GameState::MENU)
-        {
+        {   
             if (menu.Update())
             {
                 game.SetState(GameState::LOBBY);
             }
         }
 
-        BeginDrawing();
+        BeginDrawing(); 
 
-        ClearBackground(SKYBLUE);
+        switch (game.GetState())
+        {
+            case GameState::MENU:
+            DrawRectangleGradientV(
+                0, 0,
+                GetScreenWidth(),
+                GetScreenHeight(),
+                {35, 12, 16, 255},
+                {12, 12, 16, 255}
+            );
+            break;
+
+            case GameState::LOBBY:
+            ClearBackground({20, 20, 24, 255});
+            break;
+
+            case GameState::GAME:
+            ClearBackground(SKYBLUE);
+            break;
+        }
       
         if (game.GetState() == GameState::MENU)
         {
@@ -83,7 +106,7 @@ int main()
                 }
             }
 
-            // Gravity
+            // Gravity 
             velocityY -= gravity * dt;
             playerPosition.y += velocityY * dt;
 
