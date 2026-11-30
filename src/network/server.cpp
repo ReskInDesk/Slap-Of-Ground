@@ -31,9 +31,15 @@ void Server::Start()
         0,
         0
     );
+  
+    if (server != nullptr)
+    {
+        TraceLog(LOG_INFO, "Server started successfully");
+    }
 
     if (server == nullptr)
     {
+        TraceLog(LOG_INFO, "Server failed to Start");
         Stop();
         return;
     }

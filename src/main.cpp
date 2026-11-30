@@ -133,7 +133,7 @@ int main()
 
         EndDrawing();
     }
-
+  
     UnloadModel(player);
     UnloadModel(map);
 
