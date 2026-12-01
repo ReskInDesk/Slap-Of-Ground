@@ -63,6 +63,11 @@ void Server::Update()
                 case ENET_EVENT_TYPE_RECEIVE:
                 {
                     TraceLog(LOG_INFO, "Received In-Game Event");
+
+                    const char* receiver = reinterpret_cast<const char*>(event.packet->data);
+                    
+                    TraceLog(LOG_INFO, "Message: %s", receiver);
+                  
                     enet_packet_destroy(event.packet);
                 }
                 break;

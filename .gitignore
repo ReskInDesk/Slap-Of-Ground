@@ -1,0 +1,11 @@
+# Build directories
+.agora-build.*/
+build_android/
+build_android_v7a/
+build_desktop/
+
+# Test executable
+NetworkTest
+
+# Game executable
+src/game

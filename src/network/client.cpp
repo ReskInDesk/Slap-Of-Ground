@@ -20,7 +20,7 @@ void Client::Start()
         Stop();
         return;
     }
-}
+} 
 
 void Client::Connect()
 {
@@ -49,6 +49,21 @@ void Client::Update()
                 case ENET_EVENT_TYPE_CONNECT:
                 {
                     TraceLog(LOG_INFO, "connected to server");
+                  
+                    const char* message = "Hello Server";
+                    ENetPacket* packet = enet_packet_create(message, strlen(message) + 1, ENET_PACKET_FLAG_RELIABLE);
+
+                    int sender = enet_peer_send(serverPeer, 0, packet);
+
+                    if (sender == 0)
+                    {
+                        TraceLog(LOG_INFO, "sending successful");
+                    }
+                    else 
+                    {
+                        TraceLog(LOG_INFO, "sending failed");
+                    }
+                  
                 }
                 break;
 
@@ -57,7 +72,7 @@ void Client::Update()
                     TraceLog(LOG_INFO, "Received a packet");
                     enet_packet_destroy(event.packet);
                 }
-                break;
+                break;  
 
                 case ENET_EVENT_TYPE_DISCONNECT:
                 {
