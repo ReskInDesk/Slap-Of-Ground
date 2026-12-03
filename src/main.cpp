@@ -1,4 +1,5 @@
 #include "raylib.h"
+#include "network/client.hpp"
 #include "core/camera.hpp"
 #include "core/game.hpp"
 #include "controls/controls.hpp"
@@ -16,11 +17,12 @@ int main()
     SetWindowPosition(0, 0);
     SetTargetFPS(60);
 
-    Model player = LoadModel("assets/player.glb");
+    Model player = LoadModel("assets/player.glb"); 
     Model map = LoadModel("assets/arena-map.glb");
 
     Game game;
     Controls controls;
+    Client client;
     Menu menu;
 
     Vector3 playerPosition = {0, 1, 0};
@@ -39,10 +41,15 @@ int main()
     camera.fovy = 60;
     camera.projection = CAMERA_PERSPECTIVE;
 
+    client.Start();
+    client.Connect();
+  
     while (!WindowShouldClose())
     {
         float dt = GetFrameTime();
 
+        client.Update();
+      
         AdaptCamera(camera);
 
         game.Update();
@@ -117,6 +124,8 @@ int main()
                 isGrounded = true;
             }
 
+            client.SendPosition(playerPosition);
+
             // Attack test
             if (controls.IsAttackPressed())
             {
@@ -134,7 +143,7 @@ int main()
         EndDrawing();
     }
   
-    UnloadModel(player);
+    UnloadModel(player);  
     UnloadModel(map);
 
     CloseWindow();
