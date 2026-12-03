@@ -9,3 +9,6 @@ NetworkTest
 
 # Game executable
 src/game
+# Local build binaries
+SlapArenaGame
+Server
