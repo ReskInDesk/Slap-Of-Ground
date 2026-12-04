@@ -1,17 +1,46 @@
-# Core Idea
-<p>Players knock each other off the ground by slaping and last one standing wins.</p>
+# Drunken Slappers
 
-# How to Play
-<ul>
-  <li>Mouse left click prints a tracelog atack not implemented yet.</li>
-  <li>3 states click on play in menu and press enter on other states to go on and press backspace to back</li>
-  <li>space to jump hardcoded ground no collison</li>
-  <li>wasd movement</li>
-</ul>
+A multiplayer physics-based game where players slap each other off the arena. Stay on the ground, avoid getting knocked out, and be the last player standing.
 
-# Implemented 
-- movement
-- jump
-- game physics
-- 3 states menu,lobby,game not fully completed
-- server-client connection
+# Gameplay
+
+- Movement: WASD
+- Jump: SPACE
+- Attack: Left Mouse Button (not implemented yet)
+
+# Game Flow
+
+The game currently has three states:
+
+- Menu – Start the game using the Play button.
+- Lobby – Enter to continue.
+- Game – The main gameplay state.
+
+Use ENTER to move forward between states and BACKSPACE to go back.
+
+# Current Progress
+
+What's working so far:
+
+- Player movement and jumping
+- Basic game physics
+- Three-state game structure (Menu, Lobby, Game)
+- Initial server-client networking
+- Multiplayer connection groundwork
+
+## Screenshots
+
+![Main Menu](assets/screenshots/menu.jpg)
+
+![Gameplay](assets/screenshots/gameplay.jpg)
+
+# Work in Progress
+
+The game is still under development. Some systems are incomplete, including:
+
+- Slap/attack mechanics
+- Arena collision and knockback
+- Complete lobby system
+- Multiplayer gameplay synchronisation
+
+More features will be added as development continues.

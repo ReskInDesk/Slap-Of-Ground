@@ -135,6 +135,12 @@ int main()
             BeginMode3D(camera);
 
             DrawModel(player, playerPosition, 1.0f, WHITE);
+           
+            for (const auto& remote : client.GetRemotePlayers())
+            {
+                DrawModel(player, remote.second, 1.0f, RED);
+            }
+          
             DrawModelEx(map, {0, 0, 0}, {0, 1, 0}, 45, {1, 1, 1}, WHITE);
 
             EndMode3D();

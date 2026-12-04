@@ -77,6 +77,8 @@ void Client::Update()
                             PositionPacket incomingPacket;
                             memcpy(&incomingPacket, event.packet->data, sizeof(PositionPacket));
 
+                            remotePlayers[incomingPacket.playerId] = incomingPacket.position;
+
                             TraceLog(LOG_INFO, "player %d position : %.2f, %.2f, %.2f", incomingPacket.playerId, incomingPacket.position.x, incomingPacket.position.y, incomingPacket.position.z);
                         }
                     }
@@ -113,7 +115,12 @@ void Client::SendPosition(Vector3 position)
     {
         enet_packet_destroy(packet);
         TraceLog(LOG_WARNING, "Failed to send position");
-    } 
+    }
+}
+
+const std::unordered_map<int, Vector3>& Client::GetRemotePlayers() const
+{
+    return remotePlayers;
 }
 
 void Client::Stop()
