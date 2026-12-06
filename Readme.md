@@ -2,8 +2,8 @@
 
 A multiplayer physics-based game where players slap each other off the arena. Stay on the ground, avoid getting knocked out, and be the last player standing.
 
-# Gameplay
-
+# How to Play
+- https://github.com/ReskInDesk/Slap-Of-Ground/releases/ choose windows or linux build read instructions on release. Enjoy
 - Movement: WASD
 - Jump: SPACE
 - Attack: Left Mouse Button (not implemented yet)
