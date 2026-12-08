@@ -21,6 +21,7 @@ int main()
     Model map = LoadModel("assets/arena-map.glb");
 
     Game game;
+    game.Load();
     Controls controls;
     Client client;
     Menu menu;
@@ -151,7 +152,8 @@ int main()
   
     UnloadModel(player);  
     UnloadModel(map);
-
+    game.Unload();
+  
     CloseWindow();
 
     return 0;

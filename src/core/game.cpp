@@ -1,6 +1,19 @@
 #include "raylib.h"
 #include "game.hpp"
-#include "lobby.hpp"
+#include "lobby/lobby.hpp"
+#include "lobby/host.hpp"
+
+void Game::Load()
+{
+    lobby.Load();
+    host.Load();
+}
+
+void Game::Unload()
+{
+    lobby.Unload();
+    host.Unload();
+}
 
 void Game::SetState(GameState newState)
 
@@ -22,7 +35,7 @@ void Game::Update()
       
         case GameState::LOBBY:
         {
-            int selection = lobby.Draw();
+            int selection = lobby.Update();
             if (selection == 1)
             {
                 SetState(GameState::HOST)
@@ -35,7 +48,28 @@ void Game::Update()
 
             if (IsKeyPressed(KEY_BACKSPACE))
             {
-                SetState(GameState::MENH)
+                SetState(GameState::MENU)
+            }
+            break;
+        }
+
+        case GameState::HOST:
+            if (host.Update())
+            {
+                SetState(GameState::GAME);
+            }
+          
+            if (IsKeyPressed(KEY_BACKSPACE))
+            {    
+                SetState(GameState::LOBBY);
+            }
+    break;
+
+        case GameState::JOIN:
+        {
+            if (IsKeyPressed(KEY_BACKSPACE))
+            {
+                SetState(GameState::LOBBY);
             }
             break;
         }
@@ -49,7 +83,7 @@ void Game::Update()
     }
 }
 
-void Game::Draw() const
+void Game::Draw()
 {
     switch (currentState)
     {
@@ -57,7 +91,15 @@ void Game::Draw() const
             break;
       
         case GameState::LOBBY:
-            DrawText("Multiplayer LOBBY press enter to start", 100,100,40, WHITE);
+            lobby.Draw();
+            break;
+
+        case GameState::HOST:
+            host.Draw();
+            break;
+
+        case GameState::JOIN:
+            join.Draw();
             break;
       
         case GameState::GAME:

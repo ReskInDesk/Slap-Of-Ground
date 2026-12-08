@@ -15,9 +15,12 @@ public:
     void SetState(GameState newState);
     GameState GetState() const;
     void Update();
-    void Draw() const;
+    void Draw();
+    void Load();
+    void Unload();
   
 private:
     GameState currentState = GameState::MENU;
     Lobby lobby;
+    Host host;
 };

@@ -7,12 +7,57 @@ void Host::Load()
     hostGame = LoadTexture("assets/ui/hostGame.png");
     hostButton = LoadTexture("assets/ui/host.png");
 
-    std::srand((unsigned int)std::time(nulltpr));
+    std::srand((unsigned int)std::time(nullptr));
 }
 
-bool Host::Draw()
+bool Host::Update()
 {
-    // Background
+    if (!hosting)
+    {
+        int w = GetScreenWidth();
+        int h = GetScreenHeight();
+
+        float buttonWidth = w * 0.28f;
+        float buttonHeight = buttonWidth * 0.38f;
+
+        Rectangle button = {
+            (w - buttonWidth) / 2.0f,
+            h * 0.80f,
+            buttonWidth,
+            buttonHeight
+        };
+
+        Vector2 mouse = GetMousePosition();
+        bool hovered = CheckCollisionPointRec(mouse, button);
+
+        if (hovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+        {
+            const char characters[] =
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+            for (int i = 0; i < 6; i++)
+                roomCode[i] = characters[std::rand() % 36];
+
+            roomCode[6] = '\0';
+
+            hosting = true;
+            redirectTimer = 5.0f;
+        }
+    }
+
+    if (hosting)
+    {
+        redirectTimer -= GetFrameTime();
+
+        if (redirectTimer <= 0.0f)
+            return true;
+    }
+
+    return false;
+}
+
+void Host::Draw()
+{
     int w = GetScreenWidth();
     int h = GetScreenHeight();
 
@@ -32,7 +77,7 @@ bool Host::Draw()
         {5, 7, 14, 180}
     );
 
-    // Responsive title
+    // Title
     float drawWidth = w * 0.55f;
     float drawHeight = drawWidth *
         ((float)hostGame.height / hostGame.width);
@@ -52,83 +97,67 @@ bool Host::Draw()
 
     DrawTexturePro(hostGame, source, dest, {0, 0}, 0, WHITE);
 
-    // Responsive button
-    float buttonWidth = w * 0.28f;
-    float buttonHeight = buttonWidth * 0.38f;
-
-    Rectangle button = {
-        (w - buttonWidth) / 2.0f,
-        h * 0.80f,
-        buttonWidth,
-        buttonHeight
-    };
-
-    // Hover detection
-    Vector2 mouse = GetMousePosition();
-    bool hovered = CheckCollisionPointRec(mouse, button);
-
-    if (hovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !hosting)
+    // Host button (hidden after hosting starts)
+    if (!hosting)
     {
-        const char characters[] = "QWERTYUIOPASDFGHJKLZXCVBNM1234567890";
+        float buttonWidth = w * 0.28f;
+        float buttonHeight = buttonWidth * 0.38f;
 
-        for (int i = 0; i < 6; i++;)
-        {
-            roomCode[i] = characters[std::rand() % 36];
-        }
-      
-        roomCode[6] = '\0';
-        hosting = true;
-        redirectTimer = 5.0f;
-              
-        return true;
+        Rectangle button = {
+            (w - buttonWidth) / 2.0f,
+            h * 0.80f,
+            buttonWidth,
+            buttonHeight
+        };
+
+        Vector2 mouse = GetMousePosition();
+        bool hovered = CheckCollisionPointRec(mouse, button);
+
+        DrawRectangleRounded(
+            button, 0.25f, 12,
+            hovered ? GOLD : DARKGRAY
+        );
+
+        Rectangle inner = {
+            button.x + 5,
+            button.y + 5,
+            button.width - 10,
+            button.height - 10
+        };
+
+        DrawRectangleRounded(
+            inner, 0.25f, 12,
+            hovered ? ORANGE : Color{40, 65, 100, 255}
+        );
+
+        float imageWidth = inner.width * 0.75f;
+        float imageHeight = imageWidth *
+            ((float)hostButton.height / hostButton.width);
+
+        Rectangle buttonSource = {
+            0, 0,
+            (float)hostButton.width,
+            (float)hostButton.height
+        };
+
+        Rectangle buttonDest = {
+            inner.x + (inner.width - imageWidth) / 2.0f,
+            inner.y + (inner.height - imageHeight) / 2.0f,
+            imageWidth,
+            imageHeight
+        };
+
+        DrawTexturePro(
+            hostButton,
+            buttonSource,
+            buttonDest,
+            {0, 0},
+            0,
+            WHITE
+        );
     }
 
-    // Outer border
-    DrawRectangleRounded(
-        button, 0.25f, 12,
-        hovered ? GOLD : DARKGRAY
-    );
-
-    // Inner button
-    Rectangle inner = {
-        button.x + 5,
-        button.y + 5,
-        button.width - 10,
-        button.height - 10
-    };
-
-    DrawRectangleRounded(
-        inner, 0.25f, 12,
-        hovered ? ORANGE : Color{40, 65, 100, 255}
-    );
-
-    // Host button image
-    float imageWidth = inner.width * 0.75f;
-    float imageHeight = imageWidth *
-        ((float)hostButton.height / hostButton.width);
-
-    Rectangle buttonSource = {
-        0, 0,
-        (float)hostButton.width,
-        (float)hostButton.height
-    };
-
-    Rectangle buttonDest = {
-        inner.x + (inner.width - imageWidth) / 2.0f,
-        inner.y + (inner.height - imageHeight) / 2.0f,
-        imageWidth,
-        imageHeight
-    };
-
-    DrawTexturePro(
-        hostButton,
-        buttonSource,
-        buttonDest,
-        {0, 0},
-        0,
-        WHITE
-    );
-
+    // Room code
     if (hosting)
     {
         int fontSize = h * 0.08f;
@@ -141,16 +170,6 @@ bool Host::Draw()
             GOLD
         );
     }
-
-    if (hosting)
-    {
-        redirectTimer -= GetFrameTime()
-        if (redirectTimer <= 0)
-        {
-            return true
-        }
-    }
-    return false;
 }
 
 void Host::Unload()

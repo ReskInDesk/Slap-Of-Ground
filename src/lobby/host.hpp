@@ -5,13 +5,14 @@ class Host
 {
 public:
     void Load();
-    bool Draw();
+    bool Update();
+    void Draw();
     void Unload();
     
 private:
-    Texture2d hostGame;
-    Texture2d hostButton;
+    Texture2D hostGame;
+    Texture2D hostButton;
     bool hosting = false;
     float redirectTimer = 0.0f;
     char roomCode[7] = "";
-}
+};
