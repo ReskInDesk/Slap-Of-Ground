@@ -3,7 +3,7 @@
 void Join::Load()
 {
     joinGame = LoadTexture("assets/ui/joinGame.png");
-    enterButton = LoadTexture("assets/ui/enterButton.png");
+    enterButton = LoadTexture("assets/ui/enterButton.jpg");
 
     inputBox = {
         (GetScreenWidth() - 300) / 2.0f,

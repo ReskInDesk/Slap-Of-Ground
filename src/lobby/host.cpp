@@ -5,7 +5,7 @@
 void Host::Load()
 {
     hostGame = LoadTexture("assets/ui/hostGame.png");
-    hostButton = LoadTexture("assets/ui/host.png");
+    hostButton = LoadTexture("assets/ui/hostButton.png");
 
     std::srand((unsigned int)std::time(nullptr));
 }
