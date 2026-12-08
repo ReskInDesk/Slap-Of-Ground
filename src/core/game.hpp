@@ -4,6 +4,8 @@ enum class GameState
 {
     MENU,
     LOBBY,
+    HOST,
+    JOIN,
     GAME
 };
 
@@ -17,5 +19,5 @@ public:
   
 private:
     GameState currentState = GameState::MENU;
-    
+    Lobby lobby;
 };

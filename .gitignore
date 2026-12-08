@@ -1,8 +1,5 @@
 # Build directories
 .agora-build.*/
-build_android/
-build_android_v7a/
-build_desktop/
 build_*/
 
 # Test executable
@@ -11,9 +8,9 @@ NetworkTest
 # Game executable
 src/game
 
-# Local build binaries
-SlapArenaGame
-Server
-
 # CMake configuration
 CMakeLists.txt
+
+#Build executables
+SlapArenaGame
+Server

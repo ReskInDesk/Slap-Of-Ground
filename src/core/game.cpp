@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "game.hpp"
+#include "lobby.hpp"
 
 void Game::SetState(GameState newState)
 
@@ -20,17 +21,25 @@ void Game::Update()
             break;
       
         case GameState::LOBBY:
-            if (IsKeyPressed(KEY_ENTER))
+        {
+            int selection = lobby.Draw();
+            if (selection == 1)
             {
-                SetState(GameState::GAME);
+                SetState(GameState::HOST)
+            }
+
+            if (selection == 2)
+            {
+                SetState(GameState::JOIN)
             }
 
             if (IsKeyPressed(KEY_BACKSPACE))
             {
-                SetState(GameState::MENU);
+                SetState(GameState::MENH)
             }
             break;
-
+        }
+      
         case GameState::GAME:
             if (IsKeyPressed(KEY_BACKSPACE))
             {
