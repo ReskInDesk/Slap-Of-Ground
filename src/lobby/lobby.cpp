@@ -69,6 +69,7 @@ void Lobby::Draw()
         buttonWidth,
         buttonHeight
     };
+    hostRect.y -= 10;
 
     Rectangle joinRect = {
         (w - buttonWidth) / 2.0f,
