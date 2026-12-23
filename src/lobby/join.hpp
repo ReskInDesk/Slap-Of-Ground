@@ -10,9 +10,6 @@ public:
     void Unload();
 
 private:
-    Texture2D joinGame;
-    Texture2D enterButton;
-
     int codeLength = 0;
     char roomCode[7] = "";
 
