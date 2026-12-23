@@ -118,7 +118,7 @@ void Client::SendPosition(Vector3 position)
     } 
 }
 
-const std::unordered_map<int, Vector3>& GetRemotePlayers() const
+const std::unordered_map<int, Vector3>& Client::GetRemotePlayers() const
 {
     return remotePlayers;
 }

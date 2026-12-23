@@ -1,18 +1,20 @@
 #include "raylib.h"
 #include "game.hpp"
-#include "lobby/lobby.hpp"
-#include "lobby/host.hpp"
+#include "../lobby/lobby.hpp"
+#include "../lobby/host.hpp"
 
 void Game::Load()
 {
     lobby.Load();
     host.Load();
+    join.Load();
 }
 
 void Game::Unload()
 {
     lobby.Unload();
     host.Unload();
+    join.Unload();
 }
 
 void Game::SetState(GameState newState)
@@ -38,17 +40,17 @@ void Game::Update()
             int selection = lobby.Update();
             if (selection == 1)
             {
-                SetState(GameState::HOST)
+                SetState(GameState::HOST);
             }
 
             if (selection == 2)
             {
-                SetState(GameState::JOIN)
+                SetState(GameState::JOIN);
             }
 
             if (IsKeyPressed(KEY_BACKSPACE))
             {
-                SetState(GameState::MENU)
+                SetState(GameState::MENU);
             }
             break;
         }
@@ -67,6 +69,10 @@ void Game::Update()
 
         case GameState::JOIN:
         {
+            if (join.Update())
+            {
+                SetState(GameState::GAME);
+            }
             if (IsKeyPressed(KEY_BACKSPACE))
             {
                 SetState(GameState::LOBBY);

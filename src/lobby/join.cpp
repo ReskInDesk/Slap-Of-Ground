@@ -12,12 +12,17 @@ void Join::Load()
         60
     };
 
+    float buttonWidth = 250;
+    float buttonHeight = buttonWidth *
+        ((float)enterButton.height / enterButton.width);
+  
     enterButtonBox = {
-        (GetScreenWidth() - enterButton.width) / 2.0f,
-        (float)GetScreenHeight() - enterButton.height - 40,
-        (float)enterButton.width,
-        (float)enterButton.height
+        (GetScreenWidth() - buttonWidth) / 2.0f,
+        (float)GetScreenHeight() - buttonHeight - 40,
+        buttonWidth,
+        buttonHeight
     };
+  
 }
 
 bool Join::Update()
@@ -68,12 +73,10 @@ bool Join::Update()
 
 void Join::Draw()
 {
-    DrawTexture(
-        joinGame,
-        (GetScreenWidth() - joinGame.width) / 2,
-        35,
-        WHITE
-    );
+    DrawTexturePro(joinGame,
+    {0, 0, (float)joinGame.width, (float)joinGame.height},
+    {100, 35, 500, 167},
+    {0, 0}, 0, WHITE);
 
     DrawRectangleRec(inputBox, DARKGRAY);
 
@@ -89,12 +92,10 @@ void Join::Draw()
         WHITE
     );
 
-    DrawTexture(
-        enterButton,
-        (int)enterButtonBox.x,
-        (int)enterButtonBox.y,
-        WHITE
-    );
+    DrawTexturePro(enterButton,
+    {0, 0, (float)enterButton.width, (float)enterButton.height},
+    enterButtonBox,
+    {0, 0}, 0, WHITE);
 }
 
 void Join::Unload()

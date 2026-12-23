@@ -1,3 +1,6 @@
+#include "../lobby/lobby.hpp"
+#include "../lobby/host.hpp"
+#include "../lobby/join.hpp"
 #pragma once
 
 enum class GameState
@@ -23,4 +26,5 @@ private:
     GameState currentState = GameState::MENU;
     Lobby lobby;
     Host host;
+    Join join;
 };

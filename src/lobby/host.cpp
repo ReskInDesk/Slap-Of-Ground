@@ -64,12 +64,12 @@ void Host::Draw()
     ClearBackground({15, 19, 32, 255});
 
     DrawCircleGradient(
-        w / 2, h / 2,
+        {w / 2.0f, h / 2.0f},
         h * 0.65f,
         {48, 57, 85, 100},
         {15, 19, 32, 0}
     );
-
+  
     DrawRectangleGradientV(
         0, h * 0.65f,
         w, h * 0.35f,

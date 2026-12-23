@@ -10,6 +10,6 @@ public:
     void Unload();
   
 private:
-    Texture2d hostButton;
-    Texture2d joinButton;
+    Texture2D hostButton;
+    Texture2D joinButton;
 };

@@ -17,8 +17,8 @@ int main()
     SetWindowPosition(0, 0);
     SetTargetFPS(60);
 
-    Model player = LoadModel("assets/player.glb"); 
     Model map = LoadModel("assets/arena-map.glb");
+    Model player = LoadModel("assets/player.glb");
 
     Game game;
     game.Load();
