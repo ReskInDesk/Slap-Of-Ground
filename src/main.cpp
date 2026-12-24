@@ -3,6 +3,8 @@
 #include "core/camera.hpp"
 #include "core/game.hpp"
 #include "controls/controls.hpp"
+#include "world/world.hpp"
+#include <cstring>
 #include "menu/menu.hpp"
 
 int main()
@@ -17,7 +19,7 @@ int main()
     SetWindowPosition(0, 0);
     SetTargetFPS(60);
 
-    Model map = LoadModel("assets/arena-map.glb");
+    Model map = LoadModel("assets/slaparena-map.glb");
     Model player = LoadModel("assets/player.glb");
 
     Game game;
@@ -26,14 +28,24 @@ int main()
     Client client;
     Menu menu;
 
-    Vector3 playerPosition = {0, 1, 0};
-    const float groundY = 1.0f;
-
+    Vector3 playerPosition = {0, 0, 6};
     float velocityY = 0.0f;
     float gravity = 20.0f;
     float jumpForce = 8.0f;
     float moveSpeed = 5.0f;
     bool isGrounded = true;
+
+    int idleAnim = -1;
+    for (int i = 0; i < player.animCount; i++)
+    {
+        if (std::strcmp(player.anims[i].name, "Man_Idle") == 0)
+        {
+            idleAnim = i;
+            break;
+        }
+    }
+    float animTime = 0.0f;
+    const float playerScale = 0.38f;
 
     Camera3D camera = {0};
     camera.position = {12, 8, 12};
@@ -98,31 +110,19 @@ int main()
         {
             controls.Update();
 
-            // Movement
-            Vector2 movement = controls.GetMovement();
+            // Movement, collision, gravity, jumping, jump pads and falling off the map
+            WorldUpdatePlayer(playerPosition, velocityY, isGrounded,
+                              controls.GetMovement(), moveSpeed, gravity,
+                              jumpForce, controls.IsJumpPressed(), dt);
 
-            playerPosition.x += movement.x * moveSpeed * dt;
-            playerPosition.z += movement.y * moveSpeed * dt;
+            camera.position = {playerPosition.x + 12.0f, playerPosition.y + 8.0f, playerPosition.z + 12.0f};
+            camera.target = {playerPosition.x, playerPosition.y + 1.0f, playerPosition.z};
 
-            // Jump
-            if (controls.IsJumpPressed())
+            if (idleAnim >= 0 && player.anims[idleAnim].frameCount > 0)
             {
-                if (isGrounded)
-                {
-                    velocityY = jumpForce;
-                    isGrounded = false;
-                }
-            }
-
-            // Gravity 
-            velocityY -= gravity * dt;
-            playerPosition.y += velocityY * dt;
-
-            if (playerPosition.y <= groundY)
-            {
-                playerPosition.y = groundY;
-                velocityY = 0;
-                isGrounded = true;
+                animTime += dt;
+                int frame = (int)(animTime * 30.0f) % player.anims[idleAnim].frameCount;
+                UpdateModelAnimation(player, player.anims[idleAnim], frame);
             }
 
             client.SendPosition(playerPosition);
@@ -135,14 +135,14 @@ int main()
 
             BeginMode3D(camera);
 
-            DrawModel(player, playerPosition, 1.0f, WHITE);
+            DrawModel(player, playerPosition, playerScale, WHITE);
            
             for (const auto& remote : client.GetRemotePlayers())
             {
-                DrawModel(player, remote.second, 1.0f, RED);
+                DrawModel(player, remote.second, playerScale, RED);
             }
           
-            DrawModelEx(map, {0, 0, 0}, {0, 1, 0}, 45, {1, 1, 1}, WHITE);
+            DrawModel(map, {0, 0, 0}, 1.0f, WHITE);
 
             EndMode3D();
         }
