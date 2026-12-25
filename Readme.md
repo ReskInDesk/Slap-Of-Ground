@@ -28,6 +28,11 @@ What's working so far:
 - Initial server-client networking
 - Multiplayer connection groundwork
 
+# Gameplay
+<!--TODO: ADD A GAMEPLAY RECORDING MP3 FILE-->
+
+![Gameplay](assets/recording/game-recording.mp3)
+
 ## Screenshots
 
 ![Main Menu](assets/screenshots/menu.jpg)
