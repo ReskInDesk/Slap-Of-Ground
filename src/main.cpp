@@ -111,7 +111,7 @@ int main()
                 EnableCursor();
                 cursorCaptured = false;
               
-                if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+                while  ((IsKeyPressed(KEY_ESCAPE) &&IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
                 {
                     DisableCursor();
                     cursorCaptured = true;
