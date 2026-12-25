@@ -48,11 +48,7 @@ int main()
     const float playerScale = 0.38f;
 
     Camera3D camera = {0};
-    camera.position = {12, 8, 12};
-    camera.target = {0, 0, 0};
-    camera.up = {0, 1, 0};
-    camera.fovy = 60;
-    camera.projection = CAMERA_PERSPECTIVE;
+    InitThirdPersonCamera(camera, playerPosition);
 
     client.Start();
     client.Connect();
@@ -115,9 +111,8 @@ int main()
                               controls.GetMovement(), moveSpeed, gravity,
                               jumpForce, controls.IsJumpPressed(), dt);
 
-            camera.position = {playerPosition.x + 12.0f, playerPosition.y + 8.0f, playerPosition.z + 12.0f};
-            camera.target = {playerPosition.x, playerPosition.y + 1.0f, playerPosition.z};
-
+            UpdateThirdPersonCamera(camera, playerPosition, dt); 
+ 
             if (idleAnim >= 0 && player.anims[idleAnim].frameCount > 0)
             {
                 animTime += dt;
