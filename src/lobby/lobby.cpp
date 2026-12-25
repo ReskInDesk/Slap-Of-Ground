@@ -53,12 +53,12 @@ void Lobby::Draw()
 
     ClearBackground({15, 19, 32, 255});
 
-    DrawCircleGradient(
-        {w / 2.0f, h / 2.0f},
-        h * 0.65f,
-        {48, 57, 85, 100},
-        {15, 19, 32, 0}
-    );
+     DrawCircleGradient(
+         {(float)(w / 2.0f), (float)(h / 2.0f)},
+         h * 0.65f,
+         {48, 57, 85, 100},
+         {15, 19, 32, 0}
+     );
 
     float buttonWidth = w * 0.32f;
     float buttonHeight = buttonWidth * 0.38f;

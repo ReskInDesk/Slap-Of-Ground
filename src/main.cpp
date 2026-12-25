@@ -38,16 +38,8 @@ int main()
     float moveSpeed = 5.0f;
     bool isGrounded = true;
 
-    int idleAnim = -1;
-    for (int i = 0; i < player.animCount; i++)
-    {
-        if (std::strcmp(player.anims[i].name, "Man_Idle") == 0)
-        {
-            idleAnim = i;
-            break;
-        }
-    }
-    float animTime = 0.0f;
+    bool cursorCaptured = true;
+
     const float playerScale = 0.38f;
 
     Camera3D camera = {0};
@@ -108,8 +100,23 @@ int main()
         if (game.GetState() == GameState::GAME)
         {
             controls.Update();
-          
-            DisableCursor();
+
+            if (cursorCaptured == true)
+            {
+                DisableCursor();
+            }
+
+            if (IsKeyPressed(KEY_ESCAPE) && (cursorCaptured == true))
+            {
+                EnableCursor();
+                cursorCaptured = false;
+              
+                if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+                {
+                    DisableCursor();
+                    cursorCaptured = true;
+                }
+            }         
 
             // Movement, collision, gravity, jumping, jump pads and falling off the map
             WorldUpdatePlayer(playerPosition, velocityY, isGrounded,
@@ -117,13 +124,6 @@ int main()
                               jumpForce, controls.IsJumpPressed(), dt);
 
             UpdateCameraRotation(camera, playerPosition, playerRotation, dt); 
- 
-            if (idleAnim >= 0 && player.anims[idleAnim].frameCount > 0)
-            {
-                animTime += dt;
-                int frame = (int)(animTime * 30.0f) % player.anims[idleAnim].frameCount;
-                UpdateModelAnimation(player, player.anims[idleAnim], frame);
-            }
 
             client.SendPosition(playerPosition);
 
