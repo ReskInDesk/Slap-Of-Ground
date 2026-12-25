@@ -29,6 +29,9 @@ int main()
     Menu menu;
 
     Vector3 playerPosition = {0, 0, 6};
+
+    float playerRotation = 0.0f;
+   
     float velocityY = 0.0f;
     float gravity = 20.0f;
     float jumpForce = 8.0f;
@@ -105,13 +108,15 @@ int main()
         if (game.GetState() == GameState::GAME)
         {
             controls.Update();
+          
+            DisableCursor();
 
             // Movement, collision, gravity, jumping, jump pads and falling off the map
             WorldUpdatePlayer(playerPosition, velocityY, isGrounded,
                               controls.GetMovement(), moveSpeed, gravity,
                               jumpForce, controls.IsJumpPressed(), dt);
 
-            UpdateThirdPersonCamera(camera, playerPosition, dt); 
+            UpdateCameraRotation(camera, playerPosition, playerRotation, dt); 
  
             if (idleAnim >= 0 && player.anims[idleAnim].frameCount > 0)
             {
@@ -130,7 +135,14 @@ int main()
 
             BeginMode3D(camera);
 
-            DrawModel(player, playerPosition, playerScale, WHITE);
+            DrawModelEx(
+                player,
+                playerPosition,
+                {0, 1, 0},
+                playerRotation,
+                {playerScale, playerScale, playerScale},
+                WHITE
+            );
            
             for (const auto& remote : client.GetRemotePlayers())
             {

@@ -1,4 +1,5 @@
 #include "camera.hpp"
+#include <cmath>
 
 void AdaptCamera(Camera3D &camera)
 {
@@ -63,4 +64,50 @@ void UpdateThirdPersonCamera(Camera3D& camera, Vector3 playerPosition, float dt)
     camera.target.x += (desiredTarget.x - camera.target.x) * t;
     camera.target.y += (desiredTarget.y - camera.target.y) * t;
     camera.target.z += (desiredTarget.z - camera.target.z) * t;
+}
+
+static float cameraYaw = 0.0f;
+static float cameraPitch = 15.0f;
+static float cameraDistance = 7.0f;
+
+void UpdateCameraRotation(Camera3D& camera, Vector3 playerPosition, float& playerRotation, float dt)
+{
+    Vector2 mouseDelta = GetMouseDelta();
+
+    cameraYaw += mouseDelta.x * 0.15f;
+
+    playerRotation = cameraYaw;
+  
+    cameraPitch -= mouseDelta.y * 0.15f;
+
+    if (cameraPitch > 60.0f)
+    {
+        cameraPitch = 60.0f;
+    }
+
+    if (cameraPitch < -20.0f)
+    {
+        cameraPitch = -20.0f;
+    }
+
+    float yaw = cameraYaw * DEG2RAD;
+    float pitch = cameraPitch * DEG2RAD;
+
+    Vector3 offset = {
+        sinf(yaw) * cosf(pitch) * cameraDistance,
+        sinf(pitch) * cameraDistance,
+        -cosf(yaw) * cosf(pitch) * cameraDistance
+    };
+
+    camera.position = {
+        playerPosition.x + offset.x,
+        playerPosition.y + offset.y + 1.2f,
+        playerPosition.z + offset.z
+    };
+
+    camera.target =  {
+        playerPosition.x,
+        playerPosition.y + 1.2f,
+        playerPosition.z
+    };
 }
